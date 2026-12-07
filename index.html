@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 Lista de Natal do André Moia da Rocha 🎮</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Space Grotesk, Outfit e Press Start 2P -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Press+Start+2P&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Outfit', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            pixel: ['"Press Start 2P"', 'cursive'],
+          },
+          colors: {
+            gamer: {
+              bg: '#090b14',
+              card: '#111526',
+              border: '#232946',
+              cyan: '#00f0ff',
+              pink: '#ff2a85',
+              purple: '#9d4edd',
+              green: '#22c55e',
+              red: '#ef4444',
+              gold: '#fbbf24',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base e fundo gamer dark */
+    body {
+      background-color: #090b14;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(157, 78, 221, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(0, 240, 255, 0.10), transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(239, 68, 68, 0.10), transparent 40%);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Canvas de neve atrás do conteúdo interativo */
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* Pisca-pisca de Natal no topo */
+    .christmas-lights {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      width: 100%;
+      padding: 0 8px;
+      position: relative;
+      overflow: hidden;
+      height: 30px;
+    }
+
+    .christmas-lights::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: #334155;
+    }
+
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+      margin-top: 6px;
+      position: relative;
+      animation: twinkle 1.6s infinite alternate ease-in-out;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 2px;
+      width: 6px;
+      height: 4px;
+      background: #475569;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 12px #ef4444; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #22c55e; box-shadow: 0 0 12px #22c55e; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #fbbf24; box-shadow: 0 0 12px #fbbf24; animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #00f0ff; box-shadow: 0 0 12px #00f0ff; animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.35; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* Borda RGB animada */
+    .rgb-border {
+      position: relative;
+      background: linear-gradient(135deg, #111526, #161b33);
+    }
+    .rgb-border::before {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: linear-gradient(90deg, #00f0ff, #9d4edd, #ff2a85, #fbbf24, #22c55e, #00f0ff);
+      background-size: 300% 300%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: rgbFlow 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes rgbFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    /* Ventoinhas girando nos SVGs */
+    .spin-fan {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow 2.6s linear infinite;
+    }
+    .spin-fan-fast {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinSlow 1.4s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Jato de ar do soprador */
+    .air-dash {
+      stroke-dasharray: 12 8;
+      animation: airFlow 0.7s linear infinite;
+    }
+    @keyframes airFlow {
+      from { stroke-dashoffset: 20; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Animação do bloco do Super Mario */
+    .mario-bump {
+      animation: bump 0.25s ease-out;
+    }
+    @keyframes bump {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px) scale(1.06); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    /* Partículas flutuantes (corações/moedas) */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      font-size: 1.5rem;
+      animation: floatUp 1.3s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 1; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-90px) scale(1.3); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-500 selection:text-white">
+
+  <!-- Canvas para o efeito de neve -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Pisca-pisca de Natal no topo -->
+  <div class="sticky top-0 z-30 bg-gamer-bg/90 backdrop-blur-md border-b border-gamer-border/80">
+    <div class="christmas-lights" aria-hidden="true">
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      <span class="bulb hidden sm:block"></span><span class="bulb hidden sm:block"></span>
+      <span class="bulb hidden md:block"></span><span class="bulb hidden md:block"></span>
+    </div>
+
+    <!-- Barra superior com navegação rápida e botão de neve -->
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 pb-2.5 pt-1 flex flex-wrap items-center justify-between gap-2">
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        <a href="#sonho" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-pink-500/15 text-pink-300 border border-pink-500/30 hover:bg-pink-500/25 transition whitespace-nowrap">
+          😂 Só no Sonho
+        </a>
+        <a href="#combos" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition whitespace-nowrap">
+          🎁 Combos ~R$150
+        </a>
+        <a href="#inventario" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition whitespace-nowrap">
+          📋 Lista Geral
+        </a>
+      </nav>
+
+      <button id="toggle-snow" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-800/90 text-slate-200 border border-slate-700 hover:border-cyan-400 transition flex items-center gap-1.5 shrink-0" aria-label="Ligar ou desligar neve">
+        <span id="snow-icon">❄️</span>
+        <span id="snow-text">Neve: ON</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- HERO / APRESENTAÇÃO -->
+  <header class="relative max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-10 sm:pt-12 sm:pb-14 text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-red-500/20 via-amber-500/20 to-emerald-500/20 border border-amber-400/40 mb-5 shadow-lg shadow-amber-500/10">
+      <span class="font-pixel text-[10px] sm:text-xs text-amber-300 tracking-wide">🎄 MISSÃO DE NATAL: LEVEL 99</span>
+    </div>
+
+    <h1 class="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight text-white mb-4">
+      Lista de Natal do <br class="sm:hidden" />
+      <span class="bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+        André Moia da Rocha
+      </span> 🎮🎅
+    </h1>
+
+    <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-300 leading-relaxed mb-6">
+      Oi, <strong class="text-pink-400 font-bold">Linda (Joice)</strong>! ❤️ Em vez de mandar um bloco de notas sem graça no WhatsApp, programei o catálogo oficial para facilitar a missão do Papai Noel — e do seu cartão!
+    </p>
+
+    <div class="inline-flex flex-wrap justify-center gap-2 text-xs text-slate-400">
+      <span class="px-3 py-1 rounded-full bg-slate-800/70 border border-slate-700/80">🖥️ Hardware & RGB</span>
+      <span class="px-3 py-1 rounded-full bg-slate-800/70 border border-slate-700/80">⚔️ The Witcher 3</span>
+      <span class="px-3 py-1 rounded-full bg-slate-800/70 border border-slate-700/80">🤠 RDR2 & GTA VI</span>
+      <span class="px-3 py-1 rounded-full bg-slate-800/70 border border-slate-700/80">🎯 Overwatch & BF</span>
+      <span class="px-3 py-1 rounded-full bg-slate-800/70 border border-slate-700/80">🧱 Lego & Mario</span>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 space-y-16 pb-20">
+
+    <!-- =========================================================
+         SEÇÃO 1: ITENS DA BRINCADEIRA (OS 3 SONHOS IMPOSSÍVEIS)
+    ========================================================== -->
+    <section id="sonho" class="scroll-mt-24">
+      <div class="text-center mb-8">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-pink-500/20 text-pink-300 border border-pink-500/40 mb-3">
+          ⚠️ Alerta de Infarto no Cartão
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+          Modo: Se a Mega-Sena da Virada bater antes do Natal 🤑
+        </h2>
+        <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
+          Atenção, Linda: respira fundo antes de ver os preços abaixo! Prometo que os presentes de verdade estão logo depois 😂
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- CARD BRINCADEIRA 1: RTX 5090 -->
+        <article class="rgb-border rounded-2xl p-5 flex flex-col justify-between shadow-xl shadow-purple-950/30">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/30">🔥 LENDÁRIO</span>
+              <span class="text-xs text-slate-400 font-semibold">KaBuM!</span>
+            </div>
+
+            <!-- SVG Customizado: RTX 5090 -->
+            <div class="w-full h-44 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-center mb-4 p-3 overflow-hidden">
+              <svg viewBox="0 0 320 150" class="w-full h-full" role="img" aria-label="Ilustração Placa de Vídeo RTX 5090">
+                <defs>
+                  <linearGradient id="gpuBody" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1e293b"/>
+                    <stop offset="100%" stop-color="#0f172a"/>
+                  </linearGradient>
+                  <linearGradient id="rgbStrip" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#00f0ff"/>
+                    <stop offset="50%" stop-color="#9d4edd"/>
+                    <stop offset="100%" stop-color="#ff2a85"/>
+                  </linearGradient>
+                </defs>
+                <!-- Corpo da GPU -->
+                <rect x="18" y="24" width="284" height="102" rx="14" fill="url(#gpuBody)" stroke="#334155" stroke-width="2.5"/>
+                <!-- Faixa RGB superior -->
+                <rect x="34" y="30" width="252" height="5" rx="2.5" fill="url(#rgbStrip)"/>
+                <!-- Texto ROG / RTX 5090 -->
+                <text x="160" y="20" text-anchor="middle" fill="#00f0ff" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11">ASUS ROG ASTRAL • RTX 5090 32GB</text>
+                <!-- 3 Ventoinhas RGB -->
+                <g>
+                  <circle cx="75" cy="78" r="32" fill="#090b14" stroke="#00f0ff" stroke-width="2.5"/>
+                  <g class="spin-fan">
+                    <path d="M75 50 C83 62, 83 70, 75 78 C67 70, 67 62, 75 50 Z" fill="#38bdf8"/>
+                    <path d="M103 78 C91 86, 83 86, 75 78 C83 70, 91 70, 103 78 Z" fill="#818cf8"/>
+                    <path d="M75 106 C67 94, 67 86, 75 78 C83 86, 83 94, 75 106 Z" fill="#f472b6"/>
+                    <path d="M47 78 C59 70, 67 70, 75 78 C67 86, 59 86, 47 78 Z" fill="#34d399"/>
+                  </g>
+                  <circle cx="75" cy="78" r="8" fill="#1e293b" stroke="#00f0ff" stroke-width="1.5"/>
+                </g>
+                <g>
+                  <circle cx="160" cy="78" r="32" fill="#090b14" stroke="#9d4edd" stroke-width="2.5"/>
+                  <g class="spin-fan">
+                    <path d="M160 50 C168 62, 168 70, 160 78 C152 70, 152 62, 160 50 Z" fill="#c084fc"/>
+                    <path d="M188 78 C176 86, 168 86, 160 78 C168 70, 176 70, 188 78 Z" fill="#38bdf8"/>
+                    <path d="M160 106 C152 94, 152 86, 160 78 C168 86, 168 94, 160 106 Z" fill="#f472b6"/>
+                    <path d="M132 78 C144 70, 152 70, 160 78 C152 86, 144 86, 132 78 Z" fill="#fbbf24"/>
+                  </g>
+                  <circle cx="160" cy="78" r="8" fill="#1e293b" stroke="#9d4edd" stroke-width="1.5"/>
+                </g>
+                <g>
+                  <circle cx="245" cy="78" r="32" fill="#090b14" stroke="#ff2a85" stroke-width="2.5"/>
+                  <g class="spin-fan">
+                    <path d="M245 50 C253 62, 253 70, 245 78 C237 70, 237 62, 245 50 Z" fill="#fb7185"/>
+                    <path d="M273 78 C261 86, 253 86, 245 78 C253 70, 261 70, 273 78 Z" fill="#c084fc"/>
+                    <path d="M245 106 C237 94, 237 86, 245 78 C253 86, 253 94, 245 106 Z" fill="#38bdf8"/>
+                    <path d="M217 78 C229 70, 237 70, 245 78 C237 86, 229 86, 217 78 Z" fill="#34d399"/>
+                  </g>
+                  <circle cx="245" cy="78" r="8" fill="#1e293b" stroke="#ff2a85" stroke-width="1.5"/>
+                </g>
+                <!-- Conector PCIe -->
+                <rect x="65" y="126" width="110" height="8" rx="2" fill="#fbbf24"/>
+              </svg>
+            </div>
+
+            <h3 class="font-display text-lg font-bold text-white leading-snug mb-1">
+              ASUS RTX 5090 ROG Astral OC 32GB
+            </h3>
+            <p class="text-2xl font-extrabold text-amber-400 mb-3">R$ 59.999,99</p>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+              Apenas o básico para rodar <strong>GTA VI</strong> e <strong>The Witcher 3</strong> em 16K com Ray Tracing até no reflexo da ceia de Natal. Prometo que economiza no aquecedor!
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" onclick="openPrankModal('RTX 5090 (R$ 59.999,99)')" class="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white shadow-lg shadow-pink-600/25 transition active:scale-95">
+              Comprar no Pix 😂
+            </button>
+            <a href="https://www.kabum.com.br/produto/700804/placa-de-video-asus-rtx5090-rog-astral-gaming-oc-nvidia-geforce-32gb-gddr7-argb-g-sync-ray-tracing-dlss-4-hdr-90yv0lw0-mvaa00?gad_source=1&gad_campaignid=24010284911&gbraid=0AAAAA9SWfdCoHrbEAQVqmwsg9QskVa5U0&gclid=EAIaIQobChMIk5XcypfAmAMVGU1IAB0lfwRXEAQYASABEgL9lPD_BwE" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-4 rounded-xl font-semibold text-xs text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition">
+              Ver anúncio real na KaBuM! ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- CARD BRINCADEIRA 2: PS5 + GTA VI -->
+        <article class="rgb-border rounded-2xl p-5 flex flex-col justify-between shadow-xl shadow-cyan-950/30">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">🌴 VICE CITY</span>
+              <span class="text-xs text-slate-400 font-semibold">Combo Sofá</span>
+            </div>
+
+            <!-- SVG Customizado: PS5 Slim + GTA VI -->
+            <div class="w-full h-44 rounded-xl bg-gradient-to-br from-[#1a0b2e] via-[#111526] to-[#2e1065] border border-slate-800 flex items-center justify-center mb-4 p-3 overflow-hidden">
+              <svg viewBox="0 0 320 150" class="w-full h-full" role="img" aria-label="Ilustração PlayStation 5 e GTA VI">
+                <defs>
+                  <linearGradient id="viceGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ff2a85"/>
+                    <stop offset="50%" stop-color="#fbbf24"/>
+                    <stop offset="100%" stop-color="#00f0ff"/>
+                  </linearGradient>
+                </defs>
+                <!-- Sol Neon Vice City -->
+                <circle cx="220" cy="75" r="46" fill="url(#viceGrad)" opacity="0.22"/>
+                <!-- Console PS5 Slim -->
+                <g transform="translate(36, 18)">
+                  <path d="M18 8 L64 4 L70 112 L12 112 Z" fill="#e2e8f0"/>
+                  <path d="M24 10 L58 8 L60 110 L22 110 Z" fill="#0f172a"/>
+                  <line x1="23" y1="12" x2="23" y2="108" stroke="#00f0ff" stroke-width="2.5"/>
+                  <line x1="59" y1="10" x2="59" y2="108" stroke="#00f0ff" stroke-width="2.5"/>
+                  <line x1="15" y1="62" x2="67" y2="62" stroke="#94a3b8" stroke-width="2"/>
+                  <rect x="6" y="112" width="70" height="6" rx="3" fill="#334155"/>
+                </g>
+                <!-- Logo GTA VI Estilizado -->
+                <g transform="translate(135, 32)">
+                  <text x="72" y="42" text-anchor="middle" fill="#ffffff" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="34" letter-spacing="2">GTA</text>
+                  <text x="72" y="84" text-anchor="middle" fill="url(#viceGrad)" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="44">VI</text>
+                  <text x="72" y="102" text-anchor="middle" fill="#f472b6" font-family="Outfit, sans-serif" font-weight="700" font-size="10" letter-spacing="3">VICE CITY EDITION</text>
+                </g>
+              </svg>
+            </div>
+
+            <h3 class="font-display text-lg font-bold text-white leading-snug mb-1">
+              Combo PS5 Slim + GTA VI (Natal)
+            </h3>
+            <p class="text-2xl font-extrabold text-cyan-400 mb-3">R$ 5.499,00 <span class="text-xs font-normal text-slate-400">(estimado)</span></p>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+              Para jogar <strong>GTA VI</strong> no lançamento sem sair do sofá! Prometo pausar o jogo sempre que você chamar pra assistir filme juntos (quase sempre 😂).
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" onclick="openPrankModal('Combo PS5 Slim + GTA VI')" class="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white shadow-lg shadow-cyan-600/25 transition active:scale-95">
+              Comprar no Pix 😂
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="https://www.kabum.com.br/produto/875817/console-sony-playstation-5-slim-com-leitor-de-discos-ssd-1tb-controle-sem-fio-dualsense-2-jogos-1000038858" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 px-2 rounded-xl font-semibold text-xs text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition">
+                PS5 KaBuM! ↗
+              </a>
+              <a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer" class="text-center py-2.5 px-2 rounded-xl font-semibold text-xs text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition">
+                GTA VI Oficial ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD BRINCADEIRA 3: LAMBORGHINI REVUELTO -->
+        <article class="rgb-border rounded-2xl p-5 flex flex-col justify-between shadow-xl shadow-amber-950/30">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">🏎️ V12 NATALINO</span>
+              <span class="text-xs text-slate-400 font-semibold">Webmotors</span>
+            </div>
+
+            <!-- SVG Customizado: Lamborghini Revuelto -->
+            <div class="w-full h-44 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-center mb-4 p-3 overflow-hidden">
+              <svg viewBox="0 0 320 150" class="w-full h-full" role="img" aria-label="Ilustração Lamborghini Revuelto">
+                <defs>
+                  <linearGradient id="lamboBody" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#f97316"/>
+                    <stop offset="100%" stop-color="#facc15"/>
+                  </linearGradient>
+                </defs>
+                <!-- Estrada / Reflexo -->
+                <line x1="20" y1="118" x2="300" y2="118" stroke="#334155" stroke-width="2" stroke-dasharray="10 6"/>
+                <!-- Silhueta esportiva Lamborghini -->
+                <path d="M32 96 L58 76 L112 58 L192 56 L248 74 L288 86 L292 102 L26 102 Z" fill="url(#lamboBody)"/>
+                <!-- Vidro escuro -->
+                <path d="M116 62 L188 60 L226 74 L102 74 Z" fill="#0f172a"/>
+                <!-- Entrada de ar lateral -->
+                <polygon points="150,80 198,78 190,94 142,94" fill="#1e293b"/>
+                <!-- Farol em Y -->
+                <path d="M266 84 L286 88 M274 80 L282 88" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Lanterna traseira -->
+                <rect x="30" y="84" width="12" height="5" rx="2" fill="#ef4444"/>
+                <!-- Rodas -->
+                <g>
+                  <circle cx="84" cy="102" r="20" fill="#0f172a" stroke="#475569" stroke-width="4"/>
+                  <circle cx="84" cy="102" r="9" fill="#94a3b8"/>
+                </g>
+                <g>
+                  <circle cx="236" cy="102" r="20" fill="#0f172a" stroke="#475569" stroke-width="4"/>
+                  <circle cx="236" cy="102" r="9" fill="#94a3b8"/>
+                </g>
+                <text x="160" y="34" text-anchor="middle" fill="#fbbf24" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" letter-spacing="2">REVUELTO 6.5 V12 PHEV</text>
+              </svg>
+            </div>
+
+            <h3 class="font-display text-lg font-bold text-white leading-snug mb-1">
+              Lamborghini Revuelto V12 2026
+            </h3>
+            <p class="text-2xl font-extrabold text-amber-400 mb-3">R$ 6.999.000,00</p>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+              Só para ir buscar o panetone na padaria mais rápido que o cavalo do <strong>Red Dead Redemption 2</strong> ou o Batmóvel de <strong>Lego Batman</strong>!
+            </p>
+          </div>
+
+          <div class="space-y-2.5">
+            <button type="button" onclick="openPrankModal('Lamborghini Revuelto (R$ 6.999.000)')" class="w-full py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 shadow-lg shadow-amber-500/25 transition active:scale-95">
+              Comprar no Pix 😂
+            </button>
+            <a href="https://www.webmotors.com.br/comprar/lamborghini/revuelto/65-v12-phev-amt/2-portas/2026/80096658" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-4 rounded-xl font-semibold text-xs text-slate-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 transition">
+              Ver anúncio real na Webmotors ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEÇÃO 2: COMBOS CUSTO-BENEFÍCIO (~R$ 150)
+    ========================================================== -->
+    <section id="combos" class="scroll-mt-24">
+      <div class="text-center mb-8">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 mb-3">
+          ✅ Agora é de verdade!
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+          Agora falando sério, Linda! 🎅✨ Combos ~R$ 150
+        </h2>
+        <p class="text-sm sm:text-base text-slate-400 max-w-2xl mx-auto">
+          Qualquer um desses combos aqui já deixa o André feliz igual criança abrindo caixa de <strong>Lego Star Wars</strong> na noite de Natal!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- COMBO 1 -->
+        <article class="bg-gamer-card border border-cyan-500/30 rounded-2xl p-5 flex flex-col justify-between hover:border-cyan-400/70 transition shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-cyan-500/15 text-cyan-300">COMBO #1</span>
+              <span class="font-display text-xl font-extrabold text-emerald-400">R$ 172</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">
+              Combo Ar-Condicionado de Kaer Morhen ❄️
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Para deixar o PC mais gelado que o inverno de Skellige em <strong>The Witcher 3</strong> e sem um único grão de poeira no gabinete.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 bg-slate-900/70 rounded-xl p-3.5 border border-slate-800 mb-5">
+              <li class="flex justify-between gap-2">
+                <span>🌀 Kit 3 Fans Pichau Zephyrus</span>
+                <strong class="text-white shrink-0">R$ 130</strong>
+              </li>
+              <li class="flex justify-between gap-2 border-t border-slate-800 pt-2">
+                <span>💨 Soprador Turbo 130.000 RPM</span>
+                <strong class="text-white shrink-0">R$ 42</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <a href="https://www.pichau.com.br/kit-ventoinhas-pichau-zephyrus-3x120mm-controladora-preto-pch-zeph-bk01?gad_source=1&gad_campaignid=23525322231&gbraid=0AAAAADvAK921Fj4iI9rWzOoLDqTXIqs-s&gclid=EAIaIQobChMI-Ma5p-mvmAMVoE9IAB1GeQCtEAQYAiABEgIVWPD_BwE" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-cyan-500 hover:bg-cyan-400 text-slate-950 transition">
+              Ver Kit 3 Fans na Pichau ↗
+            </a>
+            <a href="https://www.mercadolivre.com.br/mini-ventilador-soprador-ar-potente-turbo-130000rpm-assoprador-eletrico-sem-fio-recarregavel-usb-c-3-niveis-jato-forte-portatil-multiuso-limpeza-teclado-carro-acende-churrasqueira-davely/p/MLB69649128?pdp_filters=item_id%3AMLB6781687878&from=gshop&matt_tool=29232005&matt_word=&matt_source=google&matt_campaign_id=23351282303&matt_ad_group_id=191545508842&matt_match_type=&matt_network=g&matt_device=c&matt_creative=787749870219&matt_keyword=&matt_ad_position=&matt_ad_type=pla&matt_merchant_id=735128188&matt_product_id=MLB69649128-product&matt_product_partition_id=2496391058328&matt_target_id=pla-2496391058328&cq_src=google_ads&cq_cmp=23351282303&cq_net=g&cq_plt=gp&cq_med=pla&gad_source=1&gad_campaignid=23351282303&gbraid=0AAAAAD93qcDXFQLn8NHDY-a862-wJjymw&gclid=EAIaIQobChMIiseU1OavmAMVeUhIAB2eCwlLEAQYAyABEgJwmvD_BwE" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
+              Ver Soprador no Mercado Livre ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- COMBO 2 -->
+        <article class="bg-gamer-card border border-purple-500/30 rounded-2xl p-5 flex flex-col justify-between hover:border-purple-400/70 transition shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-purple-500/15 text-purple-300">COMBO #2</span>
+              <span class="font-display text-xl font-extrabold text-emerald-400">R$ 150</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">
+              Combo Play of the Game 🎯
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Upgrade direto na mira para carregar o time no <strong>Overwatch</strong>, <strong>BF4</strong>, <strong>BF1</strong> e <strong>BF6</strong> — sem fio e com base magnética RGB!
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 bg-slate-900/70 rounded-xl p-3.5 border border-slate-800 mb-5">
+              <li class="flex justify-between gap-2">
+                <span>🖱️ Mouse Attack Shark X11 (22.000 DPI)</span>
+                <strong class="text-white shrink-0">R$ 150</strong>
+              </li>
+              <li class="flex justify-between gap-2 border-t border-slate-800 pt-2 text-purple-300">
+                <span>✨ Base de carregamento magnética RGB</span>
+                <strong class="shrink-0">Inclusa</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <a href="https://www.kabum.com.br/produto/904345/mouse-gamer-sem-fio-attack-shark-x11-com-base-de-carregamento-magnetico-rgb-tri-mode-22-000-dpi-sensor-optico-paw3311-5-botoes-preto?gclsrc=aw.ds&gad_source=1&gad_campaignid=23590545490&gbraid=0AAAAADx-HyF3jnmYd1O-R7zbFGZQ2SbaZ&gclid=EAIaIQobChMIm_774LqumAMVJUdIAB09eicyEAQYAyABEgIdlfD_BwE" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-3 px-4 rounded-xl font-bold text-xs sm:text-sm bg-purple-500 hover:bg-purple-400 text-white transition">
+              Ver Mouse Attack Shark na KaBuM! ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- COMBO 3 -->
+        <article class="bg-gamer-card border border-amber-500/30 rounded-2xl p-5 flex flex-col justify-between hover:border-amber-400/70 transition shadow-lg">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/15 text-amber-300">COMBO #3</span>
+              <span class="font-display text-xl font-extrabold text-emerald-400">R$ 132</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">
+              Combo Setup Clean de Gotham 🦇
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Para liberar espaço na mesa, deixar a ergonomia nível Batcaverna do <strong>Batman</strong> e manter teclado e PC sempre impecáveis.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-300 bg-slate-900/70 rounded-xl p-3.5 border border-slate-800 mb-5">
+              <li class="flex justify-between gap-2">
+                <span>🦾 Suporte Articulado Zinnia Nimbo 110</span>
+                <strong class="text-white shrink-0">R$ 90</strong>
+              </li>
+              <li class="flex justify-between gap-2 border-t border-slate-800 pt-2">
+                <span>💨 Soprador Turbo 130.000 RPM</span>
+                <strong class="text-white shrink-0">R$ 42</strong>
+              </li>
+            </ul>
+          </div>
+
+          <div class="space-y-2">
+            <a href="https://www.pichau.com.br/suporte-articulado-com-pistao-a-gas-para-monitor-zinnia-nimbo-110-13-pol-a-32-pol-preto-zno-znnbo110-bk01-v2?gad_source=1&gad_campaignid=21234653020&gbraid=0AAAAADvAK917TAh4NHMGlob9_HDcPXibc&gclid=EAIaIQobChMI7K2a0rmumAMVbUFIAB2IsB2HEAQYAiABEgJPOvD_BwE" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-amber-400 hover:bg-amber-300 text-slate-950 transition">
+              Ver Suporte na Pichau ↗
+            </a>
+            <a href="https://www.mercadolivre.com.br/mini-ventilador-soprador-ar-potente-turbo-130000rpm-assoprador-eletrico-sem-fio-recarregavel-usb-c-3-niveis-jato-forte-portatil-multiuso-limpeza-teclado-carro-acende-churrasqueira-davely/p/MLB69649128?pdp_filters=item_id%3AMLB6781687878&from=gshop&matt_tool=29232005&matt_word=&matt_source=google&matt_campaign_id=23351282303&matt_ad_group_id=191545508842&matt_match_type=&matt_network=g&matt_device=c&matt_creative=787749870219&matt_keyword=&matt_ad_position=&matt_ad_type=pla&matt_merchant_id=735128188&matt_product_id=MLB69649128-product&matt_product_partition_id=2496391058328&matt_target_id=pla-2496391058328&cq_src=google_ads&cq_cmp=23351282303&cq_net=g&cq_plt=gp&cq_med=pla&gad_source=1&gad_campaignid=23351282303&gbraid=0AAAAAD93qcDXFQLn8NHDY-a862-wJjymw&gclid=EAIaIQobChMIiseU1OavmAMVeUhIAB2eCwlLEAQYAyABEgJwmvD_BwE" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2.5 px-4 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition">
+              Ver Soprador no Mercado Livre ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SEÇÃO 3: LISTAGEM GERAL (INVENTÁRIO + SIMULADOR)
+    ========================================================== -->
+    <section id="inventario" class="scroll-mt-24">
+      <div class="text-center mb-6">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 mb-3">
+          🎒 Itens Individuais
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+          Inventário Completo do Papai Noel 🎒
+        </h2>
+        <p class="text-sm sm:text-base text-slate-400 max-w-xl mx-auto">
+          Quer montar seu próprio combo, Linda? Marque os itens abaixo para testar o total em tempo real (sem compromisso nenhum!).
+        </p>
+      </div>
+
+      <!-- Simulador de Presente da Linda -->
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950/60 to-slate-900 border border-indigo-500/40 rounded-2xl p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg">
+        <div class="text-center sm:text-left">
+          <p class="text-xs uppercase tracking-wider font-bold text-indigo-300">🧮 Simulador de Presente da Linda</p>
+          <p id="sim-status" class="text-sm text-slate-300 mt-0.5">Nenhum item selecionado ainda — clique em "Simular no carrinho" nos cards abaixo.</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <span class="block text-xs text-slate-400">Total simulado</span>
+            <span id="sim-total" class="font-display text-2xl font-extrabold text-emerald-400">R$ 0</span>
+          </div>
+          <button type="button" onclick="clearSimulator()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+            Limpar
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid dos 4 itens reais -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+        <!-- ITEM 1: Kit 3 Fans -->
+        <article class="bg-gamer-card border border-gamer-border rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/30">Pichau</span>
+              <span class="font-display text-2xl font-extrabold text-emerald-400">R$ 130</span>
+            </div>
+
+            <!-- SVG: 3 Fans RGB -->
+            <div class="w-full h-36 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-center mb-4 p-2">
+              <svg viewBox="0 0 300 110" class="w-full h-full" role="img" aria-label="Ilustração Kit 3 Fans RGB">
+                <g transform="translate(55,55)">
+                  <rect x="-38" y="-38" width="76" height="76" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                  <circle r="30" fill="none" stroke="#00f0ff" stroke-width="3"/>
+                  <g class="spin-fan-fast">
+                    <path d="M0 -24 C7 -12, 7 -5, 0 0 C-7 -5, -7 -12, 0 -24 Z" fill="#38bdf8"/>
+                    <path d="M24 0 C12 7, 5 7, 0 0 C5 -7, 12 -7, 24 0 Z" fill="#818cf8"/>
+                    <path d="M0 24 C-7 12, -7 5, 0 0 C7 5, 7 12, 0 24 Z" fill="#f472b6"/>
+                    <path d="M-24 0 C-12 -7, -5 -7, 0 0 C-5 7, -12 7, -24 0 Z" fill="#34d399"/>
+                  </g>
+                  <circle r="7" fill="#1e293b"/>
+                </g>
+                <g transform="translate(150,55)">
+                  <rect x="-38" y="-38" width="76" height="76" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                  <circle r="30" fill="none" stroke="#9d4edd" stroke-width="3"/>
+                  <g class="spin-fan-fast">
+                    <path d="M0 -24 C7 -12, 7 -5, 0 0 C-7 -5, -7 -12, 0 -24 Z" fill="#c084fc"/>
+                    <path d="M24 0 C12 7, 5 7, 0 0 C5 -7, 12 -7, 24 0 Z" fill="#38bdf8"/>
+                    <path d="M0 24 C-7 12, -7 5, 0 0 C7 5, 7 12, 0 24 Z" fill="#fb7185"/>
+                    <path d="M-24 0 C-12 -7, -5 -7, 0 0 C-5 7, -12 7, -24 0 Z" fill="#fbbf24"/>
+                  </g>
+                  <circle r="7" fill="#1e293b"/>
+                </g>
+                <g transform="translate(245,55)">
+                  <rect x="-38" y="-38" width="76" height="76" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                  <circle r="30" fill="none" stroke="#ff2a85" stroke-width="3"/>
+                  <g class="spin-fan-fast">
+                    <path d="M0 -24 C7 -12, 7 -5, 0 0 C-7 -5, -7 -12, 0 -24 Z" fill="#f472b6"/>
+                    <path d="M24 0 C12 7, 5 7, 0 0 C5 -7, 12 -7, 24 0 Z" fill="#34d399"/>
+                    <path d="M0 24 C-7 12, -7 5, 0 0 C7 5, 7 12, 0 24 Z" fill="#38bdf8"/>
+                    <path d="M-24 0 C-12 -7, -5 -7, 0 0 C-5 7, -12 7, -24 0 Z" fill="#c084fc"/>
+                  </g>
+                  <circle r="7" fill="#1e293b"/>
+                </g>
+              </svg>
+            </div>
+
+            <h3 class="font-display text-lg font-bold text-white mb-1">
+              Kit com 3 Fans Pichau Zephyrus 3x120mm c/ Controladora
+            </h3>
+            <p class="text-sm text-slate-400 mb-4">
+              Ventilação top pro gabinete + controladora para deixar o PC respirando tranquilo nas jogatinas pesadas.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <label class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800/80 border border-slate-700 cursor-pointer hover:border-indigo-400 transition text-xs font-semibold text-slate-200 select-none">
+              <input type="checkbox" class="sim-checkbox w-4 h-4 accent-indigo-500 rounded" data-name="Kit 3 Fans" data-price="130" />
+              Simular no carrinho
+            </label>
+            <a href="https://www.pichau.com.br/kit-ventoinhas-pichau-zephyrus-3x120mm-controladora-preto-pch-zeph-bk01?gad_source=1&gad_campaignid=23525322231&gbraid=0AAAAADvAK921Fj4iI9rWzOoLDqTXIqs-s&gclid=EAIaIQobChMI-Ma5p-mvmAMVoE9IAB1GeQCtEAQYAiABEgIVWPD_BwE" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+              Abrir na Loja ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- ITEM 2: Soprador de Ar -->
+        <article class="bg-gamer-card border border-gamer-border rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">Mercado Livre</span>
+              <span class="font-display text-2xl font-extrabold text-emerald-400">R$ 42</span>
+            </div>
+
+            <!-- SVG: Soprador Turbo -->
+            <div class="w-full h-36 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-center mb-4 p-2">
+              <svg viewBox="0 0 300 110" class="w-full h-full" role="img" aria-label="Ilustração Soprador de Ar Turbo">
+                <!-- Cabo / Punho -->
+                <rect x="92" y="54" width="24" height="44" rx="8" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+                <!-- Corpo da turbina -->
+                <rect x="64" y="24" width="96" height="38" rx="14" fill="#334155" stroke="#64748b" stroke-width="2"/>
+                <!-- Bico -->
+                <polygon points="160,32 192,36 192,50 160,54" fill="#0f172a" stroke="#00f0ff" stroke-width="2"/>
+                <!-- Botão Power -->
+                <circle cx="104" cy="66" r="4" fill="#00f0ff"/>
+                <!-- Jato de ar animado -->
+                <line x1="200" y1="36" x2="275" y2="28" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" class="air-dash"/>
+                <line x1="202" y1="43" x2="285" y2="43" stroke="#00f0ff" stroke-width="3.5" stroke-linecap="round" class="air-dash"/>
+                <line x1="200" y1="50" x2="275" y2="58" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" class="air-dash"/>
+                <text x="112" y="46" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="9">130K RPM</text>
+              </svg>
+            </div>
+
+            <h3 class="font-display text-lg font-bold text-white mb-1">
+              Soprador de Ar Portátil Turbo 130.000 RPM USB-C
+            </h3>
+            <p class="text-sm text-slate-400 mb-4">
+              Pequeno no tamanho, furacão na potência! Perfeito para limpar teclado, gabinete do PC e até acender churrasqueira.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <label class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800/80 border border-slate-700 cursor-pointer hover:border-indigo-400 transition text-xs font-semibold text-slate-200 select-none">
+              <input type="checkbox" class="sim-checkbox w-4 h-4 accent-indigo-500 rounded" data-name="Soprador Turbo" data-price="42" />
+              Simular no carrinho
+            </label>
+            <a href="https://www.mercadolivre.com.br/mini-ventilador-soprador-ar-potente-turbo-130000rpm-assoprador-eletrico-sem-fio-recarregavel-usb-c-3-niveis-jato-forte-portatil-multiuso-limpeza-teclado-carro-acende-churrasqueira-davely/p/MLB69649128?pdp_filters=item_id%3AMLB6781687878&from=gshop&matt_tool=29232005&matt_word=&matt_source=google&matt_campaign_id=23351282303&matt_ad_group_id=191545508842&matt_match_type=&matt_network=g&matt_device=c&matt_creative=787749870219&matt_keyword=&matt_ad_position=&matt_ad_type=pla&matt_merchant_id=735128188&matt_product_id=MLB69649128-product&matt_product_partition_id=2496391058328&matt_target_id=pla-2496391058328&cq_src=google_ads&cq_cmp=23351282303&cq_net=g&cq_plt=gp&cq_med=pla&gad_source=1&gad_campaignid=23351282303&gbraid=0AAAAAD93qcDXFQLn8NHDY-a862-wJjymw&gclid=EAIaIQobChMIiseU1OavmAMVeUhIAB2eCwlLEAQYAyABEgJwmvD_BwE" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+              Abrir na Loja ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- ITEM 3: Mouse Attack Shark X11 -->
+        <article class="bg-gamer-card border border-gamer-border rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-orange-500/20 text-orange-300 border border-orange-500/30">KaBuM!</span>
+              <span class="font-display text-2xl font-extrabold text-emerald-400">R$ 150</span>
+            </div>
+
+            <!-- SVG: Mouse Attack Shark X11 + Base RGB -->
+            <div class="w-full h-36 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-center mb-4 p-2">
+              <svg viewBox="0 0 300 110" class="w-full h-full" role="img" aria-label="Ilustração Mouse Gamer Attack Shark X11">
+                <defs>
+                  <linearGradient id="dockRgb" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#00f0ff"/>
+                    <stop offset="50%" stop-color="#9d4edd"/>
+                    <stop offset="100%" stop-color="#ff2a85"/>
+                  </linearGradient>
+                </defs>
+                <!-- Base Magnética RGB -->
+                <polygon points="85,84 215,84 228,98 72,98" fill="#1e293b" stroke="url(#dockRgb)" stroke-width="2.5"/>
+                <!-- Mouse Gamer -->
+                <rect x="114" y="18" width="72" height="58" rx="30" fill="#0f172a" stroke="#64748b" stroke-width="2.5"/>
+                <line x1="150" y1="18" x2="150" y2="44" stroke="#334155" stroke-width="2"/>
+                <!-- Scroll -->
+                <rect x="146" y="26" width="8" height="14" rx="4" fill="#00f0ff"/>
+                <!-- Logo Shark -->
+                <text x="150" y="64" text-anchor="middle" fill="#a855f7" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="9">X11</text>
+              </svg>
+            </div>
+
+            <h3 class="font-display text-lg font-bold text-white mb-1">
+              Mouse Gamer Sem Fio Attack Shark X11 (22.000 DPI)
+            </h3>
+            <p class="text-sm text-slate-400 mb-4">
+              Tri-mode, super leve e já vem com base de carregamento magnética RGB. Adeus desculpa de "o mouse travou" no Battlefield!
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <label class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800/80 border border-slate-700 cursor-pointer hover:border-indigo-400 transition text-xs font-semibold text-slate-200 select-none">
+              <input type="checkbox" class="sim-checkbox w-4 h-4 accent-indigo-500 rounded" data-name="Mouse Attack Shark X11" data-price="150" />
+              Simular no carrinho
+            </label>
+            <a href="https://www.kabum.com.br/produto/904345/mouse-gamer-sem-fio-attack-shark-x11-com-base-de-carregamento-magnetico-rgb-tri-mode-22-000-dpi-sensor-optico-paw3311-5-botoes-preto?gclsrc=aw.ds&gad_source=1&gad_campaignid=23590545490&gbraid=0AAAAADx-HyF3jnmYd1O-R7zbFGZQ2SbaZ&gclid=EAIaIQobChMIm_774LqumAMVJUdIAB09eicyEAQYAyABEgIdlfD_BwE" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+              Abrir na Loja ↗
+            </a>
+          </div>
+        </article>
+
+        <!-- ITEM 4: Suporte Articulado -->
+        <article class="bg-gamer-card border border-gamer-border rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/30">Pichau</span>
+              <span class="font-display text-2xl font-extrabold text-emerald-400">R$ 90</span>
+            </div>
+
+            <!-- SVG: Suporte Articulado + Monitor -->
+            <div class="w-full h-36 rounded-xl bg-slate-950/90 border border-slate-800 flex items-center justify-center mb-4 p-2">
+              <svg viewBox="0 0 300 110" class="w-full h-full" role="img" aria-label="Ilustração Suporte Articulado para Monitor">
+                <!-- Mesa -->
+                <rect x="40" y="92" width="220" height="8" rx="3" fill="#334155"/>
+                <!-- Braço articulado -->
+                <path d="M90 92 L90 74 L132 58 L150 48" fill="none" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="90" cy="74" r="5" fill="#00f0ff"/>
+                <circle cx="132" cy="58" r="5" fill="#00f0ff"/>
+                <!-- Monitor -->
+                <rect x="128" y="14" width="112" height="62" rx="6" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+                <rect x="134" y="20" width="100" height="50" rx="3" fill="#1e1b4b"/>
+                <text x="184" y="49" text-anchor="middle" fill="#38bdf8" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="10">SETUP CLEAN</text>
+              </svg>
+            </div>
+
+            <h3 class="font-display text-lg font-bold text-white mb-1">
+              Suporte Articulado c/ Pistão a Gás Zinnia Nimbo 110
+            </h3>
+            <p class="text-sm text-slate-400 mb-4">
+              Monitor flutuando na altura certa dos olhos, mesa livre e visual super organizado (13" a 32").
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <label class="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-800/80 border border-slate-700 cursor-pointer hover:border-indigo-400 transition text-xs font-semibold text-slate-200 select-none">
+              <input type="checkbox" class="sim-checkbox w-4 h-4 accent-indigo-500 rounded" data-name="Suporte Articulado" data-price="90" />
+              Simular no carrinho
+            </label>
+            <a href="https://www.pichau.com.br/suporte-articulado-com-pistao-a-gas-para-monitor-zinnia-nimbo-110-13-pol-a-32-pol-preto-zno-znnbo110-bk01-v2?gad_source=1&gad_campaignid=21234653020&gbraid=0AAAAADvAK917TAh4NHMGlob9_HDcPXibc&gclid=EAIaIQobChMI7K2a0rmumAMVbUFIAB2IsB2HEAQYAiABEgJPOvD_BwE" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+              Abrir na Loja ↗
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       RODAPÉ + EASTER EGG DO SUPER MARIO
+  ========================================================== -->
+  <footer class="border-t border-gamer-border bg-slate-950/80 py-10 px-4 text-center">
+    <div class="max-w-xl mx-auto">
+      <!-- Bloco ? do Super Mario -->
+      <div class="mb-5 flex flex-col items-center">
+        <button id="mario-block" type="button" onclick="hitMarioBlock(event)" class="w-16 h-16 rounded-xl bg-amber-400 border-4 border-amber-700 shadow-lg shadow-amber-500/20 flex items-center justify-center font-pixel text-2xl text-amber-950 hover:brightness-110 active:scale-95 transition cursor-pointer" aria-label="Bloco surpresa do Super Mario">
+          ?
+        </button>
+        <span class="text-xs text-slate-400 mt-2">Toque no bloco do Mario, Linda! 👆</span>
+        <p id="mario-message" class="hidden mt-3 px-4 py-2.5 rounded-xl bg-pink-500/15 border border-pink-500/40 text-pink-200 text-sm font-medium"></p>
+      </div>
+
+      <p class="text-sm sm:text-base text-slate-300 font-medium">
+        Feito com código, café e muito amor pelo seu marido nerd — <strong class="text-pink-400">Feliz Natal, Linda!</strong> ❤️🎄⭐
+      </p>
+      <p class="text-xs text-slate-500 mt-2">
+        André Moia da Rocha • Edição Especial de Natal
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MODAL DIVERTIDO PARA OS ITENS DA BRINCADEIRA
+  ========================================================== -->
+  <div id="prank-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="rgb-border rounded-2xl max-w-md w-full p-6 text-center shadow-2xl">
+      <div class="text-4xl mb-3">😂❤️🎅</div>
+      <h3 class="font-display text-xl font-bold text-white mb-2">
+        Calma, Joice! Respira!
+      </h3>
+      <p id="prank-modal-item" class="text-xs font-semibold text-amber-300 uppercase tracking-wider mb-3"></p>
+      <p class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6">
+        Era só pra testar seu coração, Linda! 😂❤️ Pode guardar o rim e o cartão — os presentes de verdade (e bem mais baratos!) estão logo ali embaixo!
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <button type="button" onclick="goToRealCombos()" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">
+          Ver presentes de verdade 🎁
+        </button>
+        <button type="button" onclick="closePrankModal()" class="py-3 px-4 rounded-xl font-semibold text-sm bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT PURO (NEVE, MODAL, SIMULADOR E MARIO)
+  ========================================================== -->
+  <script>
+    // 1. Efeito de neve leve em Canvas
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let snowActive = true;
+    let flakes = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initFlakes() {
+      flakes = [];
+      const count = window.innerWidth < 640 ? 35 : 65;
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.4 + 1,
+          speed: Math.random() * 0.9 + 0.4,
+          drift: Math.random() * 0.6 - 0.3
+        });
+      }
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (snowActive) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.beginPath();
+        for (const f of flakes) {
+          ctx.moveTo(f.x, f.y);
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          f.y += f.speed;
+          f.x += f.drift;
+          if (f.y > canvas.height) {
+            f.y = -5;
+            f.x = Math.random() * canvas.width;
+          }
+          if (f.x > canvas.width) f.x = 0;
+          if (f.x < 0) f.x = canvas.width;
+        }
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initFlakes();
+    });
+
+    document.getElementById('toggle-snow').addEventListener('click', () => {
+      snowActive = !snowActive;
+      document.getElementById('snow-text').textContent = snowActive ? 'Neve: ON' : 'Neve: OFF';
+      document.getElementById('snow-icon').textContent = snowActive ? '❄️' : '🌙';
+    });
+
+    resizeCanvas();
+    initFlakes();
+    drawSnow();
+
+    // 2. Modal dos itens da brincadeira
+    const prankModal = document.getElementById('prank-modal');
+    const prankModalItem = document.getElementById('prank-modal-item');
+
+    function openPrankModal(itemName) {
+      prankModalItem.textContent = 'Você clicou em: ' + itemName;
+      prankModal.classList.remove('hidden');
+      prankModal.classList.add('flex');
+    }
+
+    function closePrankModal() {
+      prankModal.classList.add('hidden');
+      prankModal.classList.remove('flex');
+    }
+
+    function goToRealCombos() {
+      closePrankModal();
+      document.getElementById('combos').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    prankModal.addEventListener('click', (e) => {
+      if (e.target === prankModal) closePrankModal();
+    });
+
+    // 3. Simulador de presente da Linda
+    const checkboxes = document.querySelectorAll('.sim-checkbox');
+    const simTotalEl = document.getElementById('sim-total');
+    const simStatusEl = document.getElementById('sim-status');
+
+    function updateSimulator() {
+      let total = 0;
+      const selected = [];
+      checkboxes.forEach((cb) => {
+        if (cb.checked) {
+          total += Number(cb.dataset.price);
+          selected.push(cb.dataset.name);
+        }
+      });
+
+      simTotalEl.textContent = 'R$ ' + total.toLocaleString('pt-BR');
+      if (selected.length === 0) {
+        simStatusEl.textContent = 'Nenhum item selecionado ainda — clique em "Simular no carrinho" nos cards abaixo.';
+      } else {
+        simStatusEl.textContent = `Selecionados (${selected.length}): ${selected.join(' + ')}`;
+      }
+    }
+
+    function clearSimulator() {
+      checkboxes.forEach((cb) => (cb.checked = false));
+      updateSimulator();
+    }
+
+    checkboxes.forEach((cb) => cb.addEventListener('change', updateSimulator));
+
+    // 4. Easter Egg do Super Mario
+    const marioMessages = [
+      '❤️ 1-UP! Você é o melhor presente de todos os Natais, Linda!',
+      '⭐ Te amo mais do que rodar GTA VI no Ultra a 120 FPS!',
+      '🍄 Obrigado por ser minha Player 2 na vida, Joice! Feliz Natal!'
+    ];
+    let marioIndex = 0;
+
+    function hitMarioBlock(event) {
+      const block = document.getElementById('mario-block');
+      const msgEl = document.getElementById('mario-message');
+
+      block.classList.remove('mario-bump');
+      void block.offsetWidth;
+      block.classList.add('mario-bump');
+
+      msgEl.textContent = marioMessages[marioIndex % marioMessages.length];
+      msgEl.classList.remove('hidden');
+      marioIndex++;
+
+      const symbols = ['🪙', '❤️', '⭐', '🎄'];
+      const rect = block.getBoundingClientRect();
+      for (let i = 0; i < 6; i++) {
+        const p = document.createElement('span');
+        p.className = 'floating-particle';
+        p.textContent = symbols[i % symbols.length];
+        p.style.left = rect.left + rect.width / 2 + (Math.random() * 80 - 40) + 'px';
+        p.style.top = rect.top + 'px';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1300);
+      }
+    }
+  </script>
+</body>
+</html>
